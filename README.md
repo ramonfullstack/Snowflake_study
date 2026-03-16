@@ -63,6 +63,80 @@ TEMPERATURE int not null
 LOCATION string
 ```
 
+To alter the existing table the same way as the tutorial, run:
+
+```powershell
+python alter_table.py
+```
+
+This script does the tutorial flow against your existing table:
+
+```python
+table_details = table.fetch()
+table_details.columns.append(
+	TableColumn(
+		name="ELEVATION",
+		datatype="int",
+		nullable=False,
+		constraints=[PrimaryKey()],
+	)
+)
+table.create_or_alter(table_details)
+```
+
+After that, you can confirm the metadata with:
+
+```powershell
+python retrieve_object_data.py
+```
+
+## Create And Manage A Warehouse
+
+To implement the warehouse section of Tutorial 1, run:
+
+```powershell
+python manage_warehouse.py
+```
+
+This script follows the tutorial flow:
+
+```python
+warehouses = root.warehouses
+
+warehouse = warehouses.create(
+	Warehouse(
+		name="PYTHON_API_WH",
+		warehouse_size="SMALL",
+		auto_suspend=500,
+	),
+	mode=CreateMode.or_replace,
+)
+
+warehouse_details = warehouse.fetch()
+warehouse = warehouses.create(
+	Warehouse(
+		name="PYTHON_API_WH",
+		warehouse_size="LARGE",
+		auto_suspend=500,
+	),
+	mode=CreateMode.or_replace,
+)
+```
+
+The warehouse behavior is controlled by `.env`:
+
+```text
+SF_TARGET_WAREHOUSE=PYTHON_API_WH
+SF_TARGET_WAREHOUSE_SIZE=SMALL
+SF_UPDATED_WAREHOUSE_SIZE=LARGE
+SF_WAREHOUSE_AUTO_SUSPEND=500
+SF_SUSPEND_WAREHOUSE=false
+SF_DROP_WAREHOUSE=false
+```
+
+If you set `SF_SUSPEND_WAREHOUSE=true`, the script suspends the warehouse after resizing it.
+If you set `SF_DROP_WAREHOUSE=true`, the script drops the warehouse at the end.
+
 This project now includes:
 
 ```powershell
@@ -94,4 +168,6 @@ If you prefer, you can also keep `SF_TARGET_DATABASE` and `SF_TARGET_SCHEMA` uns
 - Keep `.env` out of source control.
 - `check_connection.py` creates a Snowpark `Session` and a Snowflake `Root` object, which matches the Snowflake Python API tutorial flow.
 - `create_table.py` is the adapted version of the tutorial table creation step for your project structure.
+- `alter_table.py` is the adapted version of the tutorial table alteration step using `fetch()` plus `create_or_alter()`.
 - `retrieve_object_data.py` is the place to implement tutorial steps based on `fetch()` for table metadata.
+- `manage_warehouse.py` is the adapted version of the tutorial warehouse lifecycle step: create, fetch, list, resize, and optionally suspend or drop.
