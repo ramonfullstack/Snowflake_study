@@ -1,0 +1,5 @@
+.venv/
+.venv-snowflake/
+.env
+__pycache__/
+*.pyc

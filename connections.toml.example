@@ -1,0 +1,8 @@
+[myconnection]
+account = "EMTHYJR-RJA62751"
+user = "RAMONFULLSTACK"
+password = "Ramonsilva@@1995"
+role = "ACCOUNTADMIN"
+warehouse = "COMPUTE_WH"
+database = "DEMO_DB"
+schema = "PUBLIC"
